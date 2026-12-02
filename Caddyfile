@@ -1,8 +1,0 @@
-{
-	admin off
-}
-:8080 {
-	reverse_proxy 127.0.0.1:9001 127.0.0.1:9002 127.0.0.1:9003 {
-		lb_policy headprobe
-	}
-}
