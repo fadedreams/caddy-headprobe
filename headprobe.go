@@ -1,3 +1,6 @@
+// Package headprobe is a "power of two choices" load balancing policy for
+// Caddy's reverse_proxy. For each request it draws two different upstreams and
+// sends the request to the less busy one.
 package headprobe
 
 import (
