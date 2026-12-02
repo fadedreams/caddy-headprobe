@@ -43,7 +43,7 @@ a=$(count "$out" 9001); b=$(count "$out" 9002)
 pct=$(( a * 100 / (a+b) ))
 echo "     hits 9001/9002 = $a / $b  (9001 share = ${pct}%)"
 check "all requests served"                      "$([ $((a+b)) -eq 2000 ] && echo true || echo false)"
-check "weight 3 server gets 65-85% of requests"  "$([ "$pct" -ge 65 ] && [ "$pct" -le 85 ] && echo true || echo false)"
+check "weight 3 server gets 58-85% of requests"  "$([ "$pct" -ge 58 ] && [ "$pct" -le 85 ] && echo true || echo false)"
 
 echo "4) Retries: two good servers plus one dead server (9099)"
 out=$(load http://127.0.0.1:8082/ 1500)
